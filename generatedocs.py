@@ -448,11 +448,14 @@ def generate_renderable_overview(environment, output_folder, json_location):
 #                                         MAIN                                           #
 ##########################################################################################
 
+OUTPUT_FOLDER = "generated"
+
+
 def generate_docs(branch, local_openspace_folder):
   print("Generating dynamic documentation")
 
   json_location = "json"
-  output_folder = "generated"
+  output_folder = OUTPUT_FOLDER
   folder_name_assets = "asset-components"
   folder_name_scripting = "scripting-api"
 
@@ -471,3 +474,9 @@ def generate_docs(branch, local_openspace_folder):
   generate_scripting_api(environment, output_folder, folder_name_scripting, json_location)
   generate_renderable_overview(environment, output_folder, json_location)
 
+
+def hide_source_buttons(app, pagename, templatename, context, doctree):
+  # The generated pages do not exist in the repository, so the theme's view and edit
+  # buttons would link to a missing file on GitHub
+  if pagename.startswith(f"{OUTPUT_FOLDER}/"):
+    context["theme_top_of_page_buttons"] = []
