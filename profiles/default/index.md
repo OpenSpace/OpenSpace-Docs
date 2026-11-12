@@ -114,7 +114,7 @@ The Sun, our host star, is, on average, 150 million km (93 million miles) from E
 
 
 
-***
+<hr>
 
 ### Outer Solar System
 
@@ -164,7 +164,7 @@ The Solar System is composed of an exotic variety of objects that orbit the Sun.
 
 
 
-***
+<hr>
 
 ### Constellations & Stars
 
@@ -237,7 +237,7 @@ From this location, you may notice that the stars exhibit various brightnesses a
 
 
 
-***
+<hr>
 
 ### Exoplanets
 
@@ -346,7 +346,7 @@ The Exoplanet Candidates are stars, colored by mission, that are thought to be s
 ::::::
 
 
-***
+<hr>
 
 ### Milky Way Galaxy
 
@@ -409,7 +409,7 @@ Given that the Milky Way has hundreds of billions of stars, it's compelling to w
 
 
 
-***
+<hr>
 
 
 ### Star Orbits Around the Galaxy
@@ -465,7 +465,7 @@ One remarkable star orbit is the star PM J13420-3415 (red in this image). This i
 
 
 
-***
+<hr>
 
 ### Nearby Galaxies
 
@@ -659,7 +659,7 @@ You may also notice a cleft in the middle of the data set as you orbit around th
 
 
 
-***
+<hr>
 
 
 ### Deep-sky Surveys
@@ -751,7 +751,7 @@ The farther out we look into the Universe, the further back in time we see.
 
 
 
-***
+<hr>
 
 ### Cosmic Microwave Background
 
@@ -801,7 +801,7 @@ And, what does it mean to fly outside the observable universe? It is not physica
 
 
 
-***
+<hr>
 
 ### A Cosmic Perspective
 
