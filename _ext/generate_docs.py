@@ -13,6 +13,11 @@ from sphinx.util.typing import ExtensionMetadata
 
 DATA_ASSETS_PATH = "data/assets"
 
+# Where the generated reference pages are written. The folders are listed in .gitignore
+OUTPUT_FOLDER = "reference"
+FOLDER_NAME_ASSETS = "asset-components"
+FOLDER_NAME_SCRIPTING = "scripting-api"
+
 ##########################################################################################
 #                           ASSET COMPONENTS HELPER FUNCTIONS                            #
 ##########################################################################################
@@ -33,6 +38,37 @@ def copy_local_folder(asset_examples_output: str, local_openspace_folder: str) -
   return os.path.abspath(destination_path)
 
 
+def find_release_tag(repo: Repo, docs_branch: str | None) -> str | None:
+  """
+  Finds the newest OpenSpace release tag that matches the name of a docs release branch,
+  for example `releases/v0.21` gives `releases/v0.21.4` if that is the newest 0.21.x tag.
+  The names cannot match exactly: the docs branches only have a major and a minor number,
+  while the OpenSpace tags also have a patch number.
+  Returns None if the branch is not a release branch or if no matching tag exists
+  """
+  # Only docs branches named `releases/vMAJOR.MINOR` are release branches. Any other name,
+  # such as master, an empty name (a local build) or a feature branch, is not handled here
+  match = re.fullmatch(r"releases/v(\d+)\.(\d+)", docs_branch or "")
+  if not match:
+    return None
+
+  # All tags for this release series start with the same prefix, for example
+  # `releases/v0.21.`, followed by the patch number
+  prefix = f"releases/v{match.group(1)}.{match.group(2)}."
+
+  # Collect the patch numbers of the matching tags. The patch number has to be compared as
+  # a number, as a string comparison would rank 9 above 10. The check for digits skips
+  # tags with a suffix, such as a release candidate
+  patches: dict[int, str] = {}
+  for tag in repo.tags:
+    suffix = tag.name[len(prefix):]
+    if tag.name.startswith(prefix) and suffix.isdigit():
+      patches[int(suffix)] = tag.name
+
+  # The newest release is the one with the highest patch number
+  return patches[max(patches)] if patches else None
+
+
 def clone_github_release(asset_examples_output: str, tag_or_branch: str) -> str:
   """
   Clones asset directory from OpenSpace git repository
@@ -51,17 +87,32 @@ def clone_github_release(asset_examples_output: str, tag_or_branch: str) -> str:
   print(f"Fetching OpenSpace... this might take a while")
   origin.fetch(depth=1, tags=True)
 
-  # See if the tag or branch exists. Else, default to origin/master
+  # On Read the Docs, the name of the docs branch that is built is known. If that is a
+  # release branch, use the matching OpenSpace release tag instead of the requested name
+  docs_branch = os.environ.get("READTHEDOCS_GIT_IDENTIFIER")
+  release_tag = find_release_tag(repo, docs_branch)
+  if release_tag:
+    tag_or_branch = release_tag
+  elif re.fullmatch(r"releases/v\d+\.\d+", docs_branch or ""):
+    # Silently falling back would build release documentation from the wrong assets
+    raise RuntimeError(
+      f"The docs branch '{docs_branch}' is a release branch, but the OpenSpace "
+      f"repository has no matching release tag '{docs_branch}.*'"
+    )
 
-  # Get all tags on remote
+  # Find the tag or branch to use. An empty name means the latest master. Any other name
+  # has to exist, as falling back to master would silently use the wrong assets
   ref: str = ""
-  if (repo.tag(tag_or_branch) in repo.tags) or (tag_or_branch in repo.references):
-    # Check if the release tag or branch exists first in the repository
-    ref = tag_or_branch
-  else:
-    # Neither branch nor release exists: default to origin/master
-    print(f"Could not find tag {tag_or_branch}. Defaulting to origin/master")
+  if not tag_or_branch:
     ref = "origin/master"
+  elif repo.tag(tag_or_branch) in repo.tags or tag_or_branch in repo.references:
+    ref = tag_or_branch
+  elif f"origin/{tag_or_branch}" in repo.references:
+    ref = f"origin/{tag_or_branch}"
+  else:
+    raise RuntimeError(
+      f"'{tag_or_branch}' is neither a tag nor a branch in the OpenSpace repository"
+    )
 
   # Clone the assets folder from the selected tag or branch
   print(f"Downloading assets examples from '{ref}'...")
@@ -486,10 +537,7 @@ def generate_renderable_overview(environment: Environment, output_folder: str, j
 def generate_docs(app: Sphinx, config: Config) -> None:
   # Name variables
   json_location = "json"
-  output_folder = "reference"
-  folder_name_assets = "asset-components"
-  folder_name_scripting = "scripting-api"
-  asset_examples_output = os.path.join(output_folder, "asset_examples")
+  asset_examples_output = os.path.join(OUTPUT_FOLDER, "asset_examples")
 
   # Check if the reference has already been generated. Note that we assume that this is
   # the case if the asset examples folder exists
@@ -525,12 +573,25 @@ def generate_docs(app: Sphinx, config: Config) -> None:
   generate_asset_components(
     environment,
     assets_folder,
-    output_folder,
-    folder_name_assets,
+    OUTPUT_FOLDER,
+    FOLDER_NAME_ASSETS,
     json_location
   )
-  generate_scripting_api(environment, output_folder, folder_name_scripting, json_location)
-  generate_renderable_overview(environment, output_folder, json_location)
+  generate_scripting_api(environment, OUTPUT_FOLDER, FOLDER_NAME_SCRIPTING, json_location)
+  generate_renderable_overview(environment, OUTPUT_FOLDER, json_location)
+
+
+def hide_source_buttons(app: Sphinx, pagename: str, templatename: str,
+                        context: dict[str, Any], doctree: Any) -> None:
+  # The generated pages do not exist in the repository, so the theme's view and edit
+  # buttons would link to a missing file on GitHub
+  generated = (
+    pagename == f"{OUTPUT_FOLDER}/renderable-overview" or
+    pagename.startswith(f"{OUTPUT_FOLDER}/{FOLDER_NAME_ASSETS}/") or
+    pagename.startswith(f"{OUTPUT_FOLDER}/{FOLDER_NAME_SCRIPTING}/")
+  )
+  if generated:
+    context["theme_top_of_page_buttons"] = []
 
 
 ##########################################################################################
@@ -543,6 +604,7 @@ def setup(app: Sphinx) -> ExtensionMetadata:
   app.add_config_value('assets_local_openspace_folder', "", 'html', type(""))
 
   app.connect('config-inited', generate_docs)
+  app.connect('html-page-context', hide_source_buttons)
 
   return {
     'version': '1.0',

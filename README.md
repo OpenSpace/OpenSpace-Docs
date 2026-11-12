@@ -36,7 +36,7 @@ If you have updated documentation for the Scripting API or the Asset Components 
   1. Set the `generate_reference` variable in `conf.py` to `True`. This will result in the files being regenerated when you run `make html`. Otherwise, the generation is only done if the files do not already exist.
   1. (optional) If you are working on example assets, you may also want to change where the source files for those examples are acquired form. Per default, the generation script will download a partial clone of the OpenSpace repository (only the assets folder) from the *latest master* and then generate the documentation. However, you can change this through the following setting in `conf.py`:
      - `assets_examples_use_github`: Set to `True` to use an OpenSpace repository from Github. Set to `False` to use a local copy or repository.
-     - `assets_release`: If using Github, set this string to the branch name (e.g. `origin/feature/feature-branch`), or to a tag name for a specific OpenSpace release (e.g. `releases/0.20.0` for version 0.20.0). If empty, `origin/master` is used.
+     - `assets_release`: If using Github, set this string to the branch name (e.g. `origin/feature/feature-branch`), or to a tag name for a specific OpenSpace release (e.g. `releases/0.20.0` for version 0.20.0). If empty, `origin/master` is used. On Read the Docs, this value is ignored for release branches: a docs branch named `releases/vX.Y` uses the newest OpenSpace tag `releases/vX.Y.Z`, for example `releases/v0.22.1` for `releases/v0.22`, so a local build and a build on Read the Docs can use different assets. The build fails if no such tag exists, or if the name is neither a tag nor a branch.
      - `assets_local_openspace_folder`: If using a local OpenSpace repository, set this string to the path to the OpenSpace folder, e.g. `C:/dev/OpenSpace`.
   1. (optional) Generate new `.json` files needed for the documentation using Cmake and Visual Studio. This is only needed if you have made changes in the OpenSpace source code that you want to be reflected on the local build of the documentation page.
      1. Open your OpenSpace project in CMake and enable the `OPENSPACE_APPLICATION_DOCSWRITER` checkbox in CMake. Re-generate the project.
@@ -49,13 +49,13 @@ If you have updated documentation for the Scripting API or the Asset Components 
 
 Each major grouping in the documentation should have a separate folder in the repository that collects all of the files describing things belonging to that major category.
 
-  - `generated`: The directory where all generated markdown files will be placed. These will be shown in the `Reference` section of the documentation.
-  - `templates`: This is where the jinja templates are stored that are used to structure the markdown files.
-  - `_static`: Files placed in this folder are automatically copied into the resulting documentation. In general, it is not necessary to manually place files in here as Sphinx is copying required files from other places automatically
-  - `.readthedocs.yml`: A configuration file that sets up the build environment to build the documentation. Documentation for this file can be found [here](https://docs.readthedocs.io/en/stable/config-file/v2.html).
-  - `conf.py`: A Python script that configures the actual Sphinx instance that builds the documentation page. Documentation for this file can be found [here](https://www.sphinx-doc.org/en/master/usage/configuration.html) and [here](https://sphinx-rtd-theme.readthedocs.io/en/stable/configuring.html).
-  - `requirements.txt`: A PIP requirements file that describes all of the Python package requirements that need to be installed.
-  - `make.bat` / `Makefile`: A batch script for Windows or bash script for Linux to build the documentation. The script needs a second parameter that describes the output type, by default we use `html` for our documentation or `linkcheck` to check whether links in the files are correct. `clean` can be used to remove existing files to build the documentation from scratch, for example via `make.bat clean && make.bat html`.
+- `generated`: The directory where all generated markdown files will be placed. These will be shown in the `Reference` section of the documentation.
+- `templates`: This is where the jinja templates are stored that are used to structure the markdown files.
+- `_static`: Files placed in this folder are automatically copied into the resulting documentation. In general, it is not necessary to manually place files in here as Sphinx is copying required files from other places automatically
+- `.readthedocs.yml`: A configuration file that sets up the build environment to build the documentation. Documentation for this file can be found [here](https://docs.readthedocs.io/en/stable/config-file/v2.html).
+- `conf.py`: A Python script that configures the actual Sphinx instance that builds the documentation page. Documentation for this file can be found [here](https://www.sphinx-doc.org/en/master/usage/configuration.html) and [here](https://pradyunsg.me/furo/customisation/).
+- `requirements.txt`: A PIP requirements file that describes all of the Python package requirements that need to be installed.
+- `make.bat` / `Makefile`: A batch script for Windows or bash script for Linux to build the documentation. The script needs a second parameter that describes the output type, by default we use `html` for our documentation or `linkcheck` to check whether links in the files are correct. `clean` can be used to remove existing files to build the documentation from scratch, for example via `make.bat clean && make.bat html`.
 
 ## Different images for dark and light mode
 
