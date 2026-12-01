@@ -37,6 +37,8 @@ OpenSpace is written in C++23 and thus requires compiler versions that support a
   - Windows: MSVC 19.50 (Visual Studio 2026, from version 18.2)
   - Linux: GCC 15 or Clang 21
 
+This [webpage](https://cppstat.dev/?tags=cpp,c,gcc%3C%3D15,clang%3C%3D21,msvc) contains a list of all of the features that are supported by our set of compilers.
+
 #### Windows
 [Visual Studio 2026](http://www.visualstudio.com) is the standard Interactive Development Environment (IDE) for Windows. The "community" version is a free download for open-source projects. When you install it, be sure to select "Custom" configuration and select the C++ compiler -- it might not be included by default. You can also select a git client here ("Git GUI"). Installation could take a while (like an hour or so, depending on the machine).
 
