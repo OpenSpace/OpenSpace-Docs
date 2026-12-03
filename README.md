@@ -39,8 +39,14 @@ Each major grouping in the documentation should have a separate folder in the re
 
 ## Different images for dark and light mode
 
-When adding images that require different files for light-mode and dark-mode, the file should be named normally for the light version and have the suffix `_dark` for the dark-mode version of the images. Example:
-  - `scenemenu.png`: Light-mode version.
-  - `scenemenu_dark.png`: Dark-mode version.
+When adding images that require different files for light-mode and dark-mode, add both images to the page and give each of them a class that says which mode it is shown in: `only-light` for the light-mode version and `only-dark` for the dark-mode version. By convention, the file for the dark-mode version has the suffix `_dark`. The suffix is only a naming convention and does not select the image, the classes do. Example:
 
-If the same image can be used for both light and dark mode, the normal name would be used: `scenemenu.png`
+```md
+![Scene menu](scenemenu.png){class="only-light"}
+![Scene menu](scenemenu_dark.png){class="only-dark"}
+```
+
+- `scenemenu.png`: Light-mode version.
+- `scenemenu_dark.png`: Dark-mode version.
+
+If the same image can be used for both light and dark mode, add it once without any class: `![Scene menu](scenemenu.png)`
