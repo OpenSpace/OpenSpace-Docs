@@ -23,4 +23,4 @@ The speed of the motion can be adjusted using the "Speed Factor" property in the
 
 
 ## Footnotes
-Tip! The debugging module contains a helper function to add a rendering of the local coordinate system axes to an object. For Earth, the command would be: `openspace.debugging.addCartesianAxes("Earth");`
+[^1]: The debugging module contains a helper function to add a rendering of the local coordinate system axes to an object. For Earth, the command would be: `openspace.debugging.addCartesianAxes("Earth");`
