@@ -1,3 +1,4 @@
+from docutils import nodes # rubric nodes, for the heading override
 from git import Repo # git for downloading assets
 from jinja2 import Environment, FileSystemLoader # template magic
 import json # reading the input file
@@ -527,6 +528,24 @@ def generate_docs(branch, local_openspace_folder):
   )
   generate_scripting_api(environment, output_folder, folder_name_scripting, json_location)
   generate_renderable_overview(environment, output_folder, json_location)
+
+
+# Headings inside a directive, such as a tab-item, cannot be sections, so MyST turns them
+# into rubric nodes that carry their heading level. docutils renders all rubrics as <p>
+# and ignores the level, so we output the matching <hN> element instead. This is the same
+# override that myst-parser had until it was removed in a later version
+def visit_rubric_html(self, node):
+  if "level" in node:
+    self.body.append(self.starttag(node, f'h{node["level"]}', "", CLASS="rubric"))
+  else:
+    self.body.append(self.starttag(node, "p", "", CLASS="rubric"))
+
+
+def depart_rubric_html(self, node):
+  if "level" in node:
+    self.body.append(f'</h{node["level"]}>\n')
+  else:
+    self.body.append("</p>\n")
 
 
 def hide_source_buttons(app, pagename, templatename, context, doctree):

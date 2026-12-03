@@ -4,7 +4,8 @@ import sys
 # The way Sphinx handles the path during the evaluation of the conf.py is a bit strange
 # so we have to add the current folder or else the `import` statement will fail
 sys.path.append(os.path.abspath("."))
-from generatedocs import generate_docs, hide_source_buttons
+from docutils import nodes
+from generatedocs import generate_docs, hide_source_buttons, visit_rubric_html, depart_rubric_html
 
 ##########################################################################################
 #                                     CUSTOMIZATION                                      #
@@ -152,3 +153,5 @@ def setup(app):
   # The generated pages do not exist in the repository, so the theme's view and edit
   # buttons would link to a missing file on GitHub
   app.connect("html-page-context", hide_source_buttons)
+  # Render headings inside directives as real headings, see generatedocs.py
+  app.add_node(nodes.rubric, override=True, html=(visit_rubric_html, depart_rubric_html))
