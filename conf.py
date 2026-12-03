@@ -31,7 +31,7 @@ assets_examples_use_github = True
 # empty, will use origin/master.
 # On Read the Docs this value is ignored for release branches. There, the tag is chosen
 # from the name of the docs branch: `releases/vX.Y` uses the newest tag `releases/vX.Y.Z`.
-assets_release_tag_or_branch = ""
+assets_release_tag_or_branch = "releases/v0.22.1"
 
 # If using a local OpenSpace version for the examples, specify the path here
 assets_local_openspace_folder = ""
@@ -63,7 +63,7 @@ needs_sphinx = "9.1.0"
 
 project = "OpenSpace"
 author = "OpenSpace community"
-project_copyright = "2014-2024, OpenSpace community"
+project_copyright = "2014-2026, OpenSpace community"
 
 # Update with every new release
 version = release = os.getenv("READTHEDOCS_VERSION", "0.22.1")
