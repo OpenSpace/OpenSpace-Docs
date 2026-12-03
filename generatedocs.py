@@ -10,6 +10,37 @@ from tqdm import tqdm # progress bar
 #                           ASSET COMPONENTS HELPER FUNCTIONS                            #
 ##########################################################################################
 
+def find_release_tag(repo, docs_branch):
+  """
+  Finds the newest OpenSpace release tag that matches the name of a docs release branch,
+  for example `releases/v0.20` gives `releases/v0.20.1` if that is the newest 0.20.x tag.
+  The names cannot match exactly: the docs branches only have a major and a minor number,
+  while the OpenSpace tags also have a patch number.
+  Returns None if the branch is not a release branch or if no matching tag exists
+  """
+  # Only docs branches named `releases/vMAJOR.MINOR` are release branches. Any other name,
+  # such as master, an empty name (a local build) or a feature branch, is not handled here
+  match = re.fullmatch(r"releases/v(\d+)\.(\d+)", docs_branch or "")
+  if not match:
+    return None
+
+  # All tags for this release series start with the same prefix, for example
+  # `releases/v0.20.`, followed by the patch number
+  prefix = f"releases/v{match.group(1)}.{match.group(2)}."
+
+  # Collect the patch numbers of the matching tags. The patch number has to be compared as
+  # a number, as a string comparison would rank 9 above 10. The check for digits skips
+  # tags with a suffix, such as a release candidate
+  patches = {}
+  for tag in repo.tags:
+    suffix = tag.name[len(prefix):]
+    if tag.name.startswith(prefix) and suffix.isdigit():
+      patches[int(suffix)] = tag.name
+
+  # The newest release is the one with the highest patch number
+  return patches[max(patches)] if patches else None
+
+
 def clone_assets_folder(folder_name, branch, local_openspace_folder):
   """
   Clones asset directory from OpenSpace git repository
@@ -46,10 +77,33 @@ def clone_assets_folder(folder_name, branch, local_openspace_folder):
     origin = repo.create_remote("origin", "https://github.com/OpenSpace/OpenSpace")
 
   print(f"Fetching OpenSpace... this might take a while")
-  origin.fetch(progress=print_progress, depth=1)
+  origin.fetch(progress=print_progress, depth=1, tags=True)
 
   git = repo.git()
-  git.checkout(f"origin/{branch}", "--", data_assets_path)
+  # On Read the Docs, the name of the docs branch that is built is known. If that is a
+  # release branch, use the matching OpenSpace release tag instead of the requested name
+  docs_branch = os.environ.get("READTHEDOCS_GIT_IDENTIFIER")
+  release_tag = find_release_tag(repo, docs_branch)
+  if release_tag:
+    branch = release_tag
+  elif re.fullmatch(r"releases/v\d+\.\d+", docs_branch or ""):
+    # Silently falling back would build release documentation from the wrong assets
+    raise RuntimeError(
+      f"The docs branch '{docs_branch}' is a release branch, but the OpenSpace "
+      f"repository has no matching release tag '{docs_branch}.*'"
+    )
+
+  # The requested name can be a release tag or a branch
+  if repo.tag(branch) in repo.tags:
+    ref = branch
+  elif f"origin/{branch}" in [r.name for r in repo.references]:
+    ref = f"origin/{branch}"
+  else:
+    raise RuntimeError(
+      f"'{branch}' is neither a tag nor a branch in the OpenSpace repository"
+    )
+  print(f"Checking out the assets from '{ref}'")
+  git.checkout(ref, "--", data_assets_path)
   print("Done cloning assets folder from OpenSpace repository")
   assets_folder_path = os.path.abspath(os.path.join(folder_name, data_assets_path))
   return assets_folder_path
