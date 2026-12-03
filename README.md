@@ -18,6 +18,8 @@ During the development it is beneficial to build the documentation page locally 
 
 This will create a `build/html` folder structure that contains a `index.html` which you can open in a webbrowser to view the documentation.
 
+The asset examples in the `Reference` section are taken from the OpenSpace repository. A local build uses the tag or branch set in `OPENSPACE_BRANCH` in `conf.py`. On Read the Docs, a docs branch named `releases/vX.Y` instead uses the newest OpenSpace tag `releases/vX.Y.Z`, for example `releases/v0.20.1` for `releases/v0.20`, and the build fails if no such tag exists. This means that a local build and a build on Read the Docs can use different assets.
+
 Before committing to the repository it can also be beneficial to run `./make.bat linkcheck` which checks whether all links referenced in the document are actually correct or if we have links that are now dead.
 
 ## Make commands

@@ -9,8 +9,11 @@ from generatedocs import generate_docs, hide_source_buttons
 ##########################################################################################
 #                                     CUSTOMIZATION                                      #
 ##########################################################################################
-# This is the branch on the OpenSpace repository from which the documentation will be
-# built. Change this to a different branch to try a local branch before committing.
+# The tag or branch of the OpenSpace repository that the asset examples are taken from.
+# This is the value used for local builds. Change it to try a different tag or branch
+# before committing.
+# On Read the Docs this value is ignored for release branches. There, the tag is chosen
+# from the name of the docs branch: `releases/vX.Y` uses the newest tag `releases/vX.Y.Z`.
 # OBS: No other value than `master` should ever be committed to the master branch of the
 #      docs repository
 OPENSPACE_BRANCH = "master"
