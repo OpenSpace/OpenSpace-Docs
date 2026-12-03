@@ -8,14 +8,14 @@
  * Make all {kbd} items bolder.
  */
 kbd {
-    font-weight: bold;
+  font-weight: bold;
 }
 
 /*
  * Styles for the octicons used on the site, mostly in tours or tutorials.
  */
 .profile-tour-action {
-    color: rgb(254, 85, 54);
+  color: rgb(254, 85, 54);
 }
 
 /*
@@ -44,20 +44,20 @@ article ul.no-bullet li {
  * for the top-level links of subsections.
  */
 .glossary.index-list dt {
-    font-size: 1.5em;
-    font-weight: 400;
-    margin-bottom: 4px;
+  font-size: 1.5em;
+  font-weight: 400;
+  margin-bottom: 4px;
 }
 .glossary.index-list dd {
-    margin-left: 2px;
-    margin-bottom: 20px;
+  margin-left: 2px;
+  margin-bottom: 20px;
 }
 
 /*
  * The "Advanced" box used on advanced sections.
  */
 .advanced-topic {
-    margin-bottom: 0.25em;
+  margin-bottom: 0.25em;
 }
 .advanced-topic .advanced {
   padding: 0.3em 1em;
@@ -71,16 +71,16 @@ article ul.no-bullet li {
 }
 
 .tutorial {
-    margin: 0 10%;
+  margin: 0 10%;
 }
 .tutorial li {
-    margin-bottom: 0.5rem;
-    margin-left: 0;
+  margin-bottom: 0.5rem;
+  margin-left: 0;
 }
 
 .heading-toc h2,
 h2.heading-toc,
 .heading-toc h3,
 h3.heading-toc {
-    margin-bottom: 0.25em;
+  margin-bottom: 0.25em;
 }
