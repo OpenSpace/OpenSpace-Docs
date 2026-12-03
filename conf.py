@@ -30,7 +30,7 @@ generate_docs(OPENSPACE_BRANCH, LOCAL_OPENSPACE_FOLDER)
 ###
 # Global Settings
 ###
-needs_sphinx = "4.0"
+needs_sphinx = "9.1.0"
 
 project = "OpenSpace"
 author = "OpenSpace community"
