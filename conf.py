@@ -48,7 +48,10 @@ assets_local_openspace_folder = ""
 if (os.environ.get("READTHEDOCS")):
   generate_reference = True
   assets_examples_use_github = True
-  print(f"Read the docs will look for an OpenSpace tag that matches the docs branch, and otherwise use: {assets_release_tag_or_branch}")
+  print(
+    "Read the docs will look for an OpenSpace tag that matches the docs branch, "
+    f"and otherwise use: {assets_release_tag_or_branch}"
+  )
 
 
 
@@ -63,7 +66,7 @@ author = "OpenSpace community"
 project_copyright = "2014-2024, OpenSpace community"
 
 # Update with every new release
-version = release = os.getenv("READTHEDOCS_VERSION", "0.20.0")
+version = release = os.getenv("READTHEDOCS_VERSION", "0.21.4")
 
 extensions = [
   "myst_parser",
