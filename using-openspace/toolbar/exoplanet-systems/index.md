@@ -1,5 +1,5 @@
 # Exoplanet Systems Panel
-![Exoplanet Systems Planel Button](toolbar_button_exoplanets.png)
+![Exoplanet Systems Panel Button](toolbar_button_exoplanets.png)
 
 {menuselection}`Windows --> Content --> Exoplanets`
 
@@ -24,7 +24,7 @@ OpenSpace's Exoplanet Systems Panel.
 
 
 ### 2. Search for the Exoplanetary System
-Inside the panel, search for the system you want to add by typing the name of the system where it says "Star name." In the image below, we typed "Kepler-11" which brings up all the text matches. (The Kepler-11 system, discovered in 2010, has a total of six confirmed planets orbiting the host star Kepler-11.)
+Inside the panel, search for the system you want to add by typing the name of its host star in the search box at the top. In the image below, we typed "Kepler-11" which brings up all the text matches. (The Kepler-11 system, discovered in 2010, has a total of six confirmed planets orbiting the host star Kepler-11.)
 
 
 :::{figure} exoplanet_systems_panel_search.png
@@ -39,8 +39,10 @@ The exoplanets module panel with the results of a search for "Kepler-11," a mult
 
 
 ### 3. Add the System
-Click on the desired system and then click the "Add System" button to the right. The system will then appear in the list of added systems at the bottom of the panel, and will also appear in the scene menu: \
+Click the {kbd}`+` button to the left of the system's name. The system will then appear in the list of added systems at the bottom of the panel, and will also appear in the scene menu: \
 {menuselection}`Scene -> Milky Way --> Exoplanets --> Exoplanet Systems`
+
+Once a system is added, its button turns into {kbd}`−`. Click it to remove the system again.
 
 :::{figure} exoplanet_systems_panel_added.png
 :align: center
@@ -75,7 +77,7 @@ This function may be used to add exoplanets to OpenSpace before start-up.
 ### 4. Target the System and Approach
 Use the target button beside the added system to center on the exoplanetary system. Once you center on it, you can fly forward to visit it. It will take longer than you expect to see the system---keep flying forward.
 
-Once you approach a system, it will appear similar to the image below for the Kepler-11 system. You see the host star at center, and the system of planetary orbits encircling it along with an visualization of the habitable zone.
+Once you approach a system, it will appear similar to the image below for the Kepler-11 system. You see the host star at center, and the system of planetary orbits encircling it along with a visualization of the habitable zone.
 
 :::{figure} exoplanet_system_kepler11.png
 :align: center
@@ -90,6 +92,6 @@ The Kepler-11 system of six planets with the yellowish host star, Kepler-11, and
 ## Visualizing the Exoplanetary Systems
 The exoplanets module renders planetary systems based on the orbital characteristics of the planets and the host's stellar type. The planet's eccentricity, semi-major axis, and orbital period are used to visualize the system. The wider the orbital path of a planet, the less certain the semi-major axis value. When there is information available on the radius of a planet, we draw a diagrammatic globe with the proper radius.
 
-The host star is the the proper color, representing its stellar type, and it is necessary to dim the star as we pull into the system---just as we do in the Solar System. Dimming the star means it's no longer calibrated with the other stars. Once you pull away from the system, the star brightens up and is back on par with the other stars.
+The host star is the proper color, representing its stellar type, and it is necessary to dim the star as we pull into the system---just as we do in the Solar System. Dimming the star means it's no longer calibrated with the other stars. Once you pull away from the system, the star brightens up and is back on par with the other stars.
 
 The {term}`habitable zone` is represented by a multicolored disk. Green indicates where liquid water could likely exist given the properties of the host star, though the zone can change with planetary mass as well---the zones here are calibrated for earth-sized planets. The red and blue edges represent the estimated edges of the zone. These are conservative estimates and could be refined with more atmospheric modeling.
