@@ -4,7 +4,6 @@ Shortcuts found in the base asset, found at `data/assets/base.asset`.
 (base-shortcuts)=
 | Shortcut | Function |
 | -------- | -------- |
-
 | {kbd}`Ctrl+Q` | Initiates shutdown in 3 seconds |
 | {kbd}`F12` or {kbd}`Print Screen` | Take a screenshot |
 | {kbd}`Space` | Toggle time (pause and unpause) |

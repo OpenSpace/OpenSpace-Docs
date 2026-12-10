@@ -72,7 +72,7 @@ for multiple tags
 One or more tags can be listed within the curly braces. Tags can also be added using the command `addTag(string, string)` where the tag name (2nd arg) is added to the scene graph node specified as the first argument.
 
 ### Examples
-The Saturn trail in **data\assets\scene\solarsystem\planets\saturn\trail.asset** has the following tags:
+The Saturn trail in **data/assets/scene/solarsystem/planets/saturn/trail.asset** has the following tags:
 
 ```lua
 Tag = { "planetTrail_solarSystem", "planetTrail_giants" },
