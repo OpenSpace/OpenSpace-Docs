@@ -4,7 +4,7 @@ Shortcuts found in the base asset, found at `data/assets/base.asset`.
 (base-shortcuts)=
 | Shortcut | Function |
 | -------- | -------- |
-| {kbd}`F2` | Toggle the original User Interface (deprecated) |
+
 | {kbd}`Ctrl+Q` | Initiates shutdown in 3 seconds |
 | {kbd}`F12` or {kbd}`Print Screen` | Take a screenshot |
 | {kbd}`Space` | Toggle time (pause and unpause) |
@@ -15,7 +15,7 @@ Shortcuts found in the base asset, found at `data/assets/base.asset`.
 | {kbd}`b` | Fade to black |
 | {kbd}`F1` | Toogle main user interface |
 | {kbd}`Shift` + {kbd}`F1` | Toggle overlays (info text) |
-| {kbd}`Alt` + {kbd}`r` | Toggle master rendering (everything off) |
+| {kbd}`F2` | Toggle the original User Interface (deprecated) |
 | {kbd}`→` | Next time step interpolate ? |
 | {kbd}`Shift` + {kbd}`→` | Next time step immediate ? |
 | {kbd}`←` | Previous time step interpolate ? |
