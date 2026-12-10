@@ -27,7 +27,7 @@ Next, the Launcher Window will appear with two basic options.
 This is a drop-down menu with a list of available profiles. For the initial run, stick with the [`default` profile](/profiles/default/index).
 
 ### Window Options
-The cryptic names in this list set the type of screen you're displaying OpenSpace. By default, the `scgt.config.single` setting is for a single screen, which is most appropriate for running on a computer.
+The cryptic names in this list set the type of screen you're displaying OpenSpace. The default setting is for a single screen, which is most appropriate for running on a computer.
 
 
 ### Start Button
