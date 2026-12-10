@@ -3,7 +3,6 @@ These pages collect information about the WebRTC project that is current still i
 
 :::{toctree}
 :maxdepth: 1
-:caption: Topics
 
 streaming-user-guide
 streaming-backlog

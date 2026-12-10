@@ -2,7 +2,6 @@
 
 :::{toctree}
 :maxdepth: 1
-:caption: Topics
 
 creating-a-renderableglobe
 readable-datasets
