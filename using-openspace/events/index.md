@@ -13,11 +13,6 @@ The name of the event must be one of the event types that exist in the system (s
 ## Event Types
 What follows is a complete list of all available event types that can be created within OpenSpace. The name of the event used for the `registerEventAction` and `unregisterEventAction` is the section heading.
 
-### SceneGraphNodeAdded
-This event is created whenever a new scene graph node is added to the system. By the time this event is signalled, the scene graph node has already been created and added to the scene.
-
-`Node`: The identifier of the node that was added
-
 ### ProfileLoadingFinished
 This event is created when the loading of a profile is finished. This is emitted regardless of whether it is the initial profile, or any subsequent profile is loaded.
 
