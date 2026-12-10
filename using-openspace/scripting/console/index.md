@@ -72,17 +72,23 @@ for multiple tags
 One or more tags can be listed within the curly braces. Tags can also be added using the command `addTag(string, string)` where the tag name (2nd arg) is added to the scene graph node specified as the first argument.
 
 ### Examples
-The Saturn asset `saturn.asset` has the following tag entry within its "SaturnTrail" entry:
+The Saturn trail in **data\assets\scene\solarsystem\planets\saturn\trail.asset** has the following tags:
+
 ```lua
 Tag = { "planetTrail_solarSystem", "planetTrail_giants" },
 ```
-since it belongs to a grouping that includes all planets in the solar system as well as the gas giant planets. Earth's trail is tagged with `planetTrail_terrestrial`, but not `planetTrail_giants`. To see how the tags can be used to differentiate planets, enter the following commands:
+
+These tags put the Saturn trail in two groups: the solar-system planets and the gas giants. Earth's trail uses the `planetTrail_terrestrial` tag instead, and it does not use `planetTrail_giants`.
+
+You can use tags to change properties for a group of scene graph nodes. For example, these commands disable all trails in the three groups:
+
 ```lua
 openspace.setPropertyValue("{planetTrail_solarSystem}.Renderable.Enabled", false)
 openspace.setPropertyValue("{planetTrail_terrestrial}.Renderable.Enabled", false)
 openspace.setPropertyValue("{planetTrail_giants}.Renderable.Enabled", false)
 ```
-and using `true`/`false` arguments to enable/disable visibility.
+
+To enable the trails again, change the final argument from `false` to `true`.
 
 
 ## The Script Log
