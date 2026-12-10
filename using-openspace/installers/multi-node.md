@@ -5,16 +5,16 @@ This page contains some notes --- pointers for getting OpenSpace to run in a mul
 ### Configuration file overview
 `openspace.cfg` lives in the root directory of your OpenSpace folder. You can open it in any text editor of your choice. There are other folders inside the your OpenSpace folder which are important for synchronizing data between the nodes of your multi-node setup --- these are described later in this document.
 
-`openspace.cfg` is used to customize the behavior of OpenSpace. Near the top of the file, you can assign what the default launch configuration for your install will be, by editing the `SGCTConfig` property. If we comment out the default
+`openspace.cfg` is used to customize the behavior of OpenSpace. Near the top of the file, you can assign what the default launch configuration for your install will be, by editing the `SGCTConfig` property. If we change the default
 
 ```lua
-SGCTConfig = sgct.config.single{vsync=false}
+SGCTConfig = "${CONFIG}/default.json"
 ```
 
-we can uncomment another configuration, say
+to another configuration located in the `config` folder, for example, one that renders a fisheye view:
 
 ```lua
-SGCTConfig = sgct.config.fisheye{1024, 1024}
+SGCTConfig = "${CONFIG}/single_fisheye.json"
 ```
 
 and now when we open the Launcher, that will appear as our default configuration. We can also choose custom configurations we have written for our system -- an example two-node configuration file is provided along with OpenSpace, in the `config/two_nodes.json` file.

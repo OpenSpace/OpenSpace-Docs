@@ -74,17 +74,10 @@ For testing purposes, the file can be included in the asset by using the `resour
 
 
 ## Create an Asset File
-The following is an example asset file of the interstellar object 'Oumuamua. This file is located at **data/assets/scene/solarsystem/interstellar/oumuamua.asset** in the OpenSpace directory structure. This asset file will create a node (not renderable) for the position of the object, and a renderable trail.
+The following Lua example uses Horizons ephemeris data to create an asset containing a scene graph node for the interstellar object 'Oumuamua and a trail showing its trajectory.
 
 ```lua
 local sunTransforms = asset.require("scene/solarsystem/sun/transforms")
-
-local trajectory = asset.resource({
-  Name = "'Oumuamua Trajectory",
-  Type = "HttpSynchronization",
-  Identifier = "oumuamua_horizons",
-  Version = 2
-})
 
 local OumuamuaTrail = {
   Identifier = "OumuamuaTrail",
@@ -93,7 +86,7 @@ local OumuamuaTrail = {
     Type = "RenderableTrailTrajectory",
     Translation = {
       Type = "HorizonsTranslation",
-      HorizonsTextFile = trajectory .. "horizons_oumuamua.hrz"
+      HorizonsTextFile = asset.resource("horizons_oumuamua.hrz")
     },
     Color = { 0.9, 0.9, 0.0 },
     StartTime = "2014 JAN 01 00:00:00",
@@ -113,7 +106,7 @@ local OumuamuaPosition = {
   Transform = {
     Translation = {
       Type = "HorizonsTranslation",
-      HorizonsTextFile = trajectory .. "horizons_oumuamua.hrz"
+      HorizonsTextFile = asset.resource("horizons_oumuamua.hrz")
     },
   },
   GUI = {
@@ -136,7 +129,7 @@ asset.export(OumuamuaPosition)
 asset.export(OumuamuaTrail)
 ```
 
-In this example, the position and trail use the sun's barycenter (from `sunTransforms`) as the parent observer. The Horizons data file is included here as an `HttpSynchronization` synced resource with the `trajectory` variable. The translation type is `HorizonsTranslation` which requires a `HorizonsTextFile` to be specified using the `trajectory` path from the asset mentioned above. The renderable trail has a start & end time, with a `SampleInterval` value that divides the time range into a number of segments.
+In this example, the position and trail use the sun's barycenter (from `sunTransforms`) as the parent observer. The Horizons data file is included locally with the asset using `asset.resource`, and the resulting path is assigned to `HorizonsTextFile`. The renderable trail has a start and end time, with a `SampleInterval` value that divides the time range into a number of segments.
 
 ## Add the Asset to OpenSpace
 The final step is to simply add this asset to OpenSpace for rendering. This can be done by either:
