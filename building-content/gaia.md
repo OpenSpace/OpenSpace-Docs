@@ -1,5 +1,5 @@
 # Gaia
-This guide will explain how to render stars released by ESA's Gaia mission as their second data release (DR2) without having to create any subsets yourself. To show the gaia stars, start OpenSpace with the "missins/gaia" profile from the launcher.
+This guide will explain how to render stars released by ESA's Gaia mission as their second data release (DR2) without having to create any subsets yourself. To show the gaia stars, start OpenSpace with the "missions/gaia" profile from the launcher.
 
 ## Run OpenSpace
 When running OpenSpace there are several properties that you can change during runtime. In the GUI menu, expand {menuselection}`Milky Way --> Gaia Stars`. The most important menu items are the following:
